@@ -16,7 +16,7 @@ completa com Piauí, Nordeste e Brasil.
 | 1. Base e dados (catálogo, SIDRA, validação, CLI, testes) | concluída |
 | 2. Textos da nota metodológica (`textos.py`, `nota.py`, `painel nota`) | concluída |
 | 3. Site com as três abas (`publicar.py`, `site/`, `painel construir` e `painel servir`) | concluída |
-| 4. GitHub Actions, README, CLAUDE.md, publicação | escrita e testada localmente; falta enviar e conferir no GitHub |
+| 4. GitHub Actions, README, CLAUDE.md, publicação | concluída: no ar em <https://matheusgirola.github.io/painel-pnadc-ciet/> |
 
 ## Decisões
 
@@ -79,8 +79,10 @@ completa com Piauí, Nordeste e Brasil.
   valida, testa o painel com os dados novos, grava e publica. Os dois chamam `publicar.yml`:
   push feito pelo robô não dispara `ci.yml`.
 - **Ensaio:** alterar `atualizar.yml` dispara um download completo na máquina do GitHub, sem
-  gravar nem publicar. É o teste de que a API do IBGE aceita o GitHub, o maior risco do
-  projeto. Se ela recusar, agendar `painel atualizar` no Windows, com push.
+  gravar nem publicar. Passou em 14/12/2026: **a API do IBGE aceita as máquinas do GitHub**.
+  Se um dia recusar, agendar `painel atualizar` no Windows, com push.
+- **Ainda não exercitado no GitHub:** a gravação automática dos dados (commit do robô seguido
+  de publicação). Só acontece com novidade do IBGE ou após 30 dias sem registro.
 - **60 dias:** sem novidade, o manifesto é regravado a cada 30 dias para o GitHub não desligar
   o agendamento.
 - Actions de terceiros fixadas pelo código do commit, com a versão no comentário.
