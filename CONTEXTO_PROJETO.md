@@ -81,8 +81,8 @@ completa com Piauí, Nordeste e Brasil.
 - **Ensaio:** alterar `atualizar.yml` dispara um download completo na máquina do GitHub, sem
   gravar nem publicar. Passou em 14/12/2026: **a API do IBGE aceita as máquinas do GitHub**.
   Se um dia recusar, agendar `painel atualizar` no Windows, com push.
-- **Ainda não exercitado no GitHub:** a gravação automática dos dados (commit do robô seguido
-  de publicação). Só acontece com novidade do IBGE ou após 30 dias sem registro.
+- **Commit do robô testado** em 14/12/2026 (`429a325`, com a opção de baixar tudo). Falta
+  ver no GitHub só a publicação logo após dados novos, o que depende de novidade do IBGE.
 - **60 dias:** sem novidade, o manifesto é regravado a cada 30 dias para o GitHub não desligar
   o agendamento.
 - Actions de terceiros fixadas pelo código do commit, com a versão no comentário.
