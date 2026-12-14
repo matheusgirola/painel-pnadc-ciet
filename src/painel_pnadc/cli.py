@@ -3,21 +3,27 @@
 from __future__ import annotations
 
 import logging
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Annotated, NoReturn
 
 import typer
 
-from painel_pnadc.armazenamento import gravar_texto, ler_manifesto
+from painel_pnadc.armazenamento import ErroArquivo, gravar_texto, ler_manifesto
 from painel_pnadc.atualizacao import Pastas, atualizar, consultar_versoes, tabelas_alteradas
 from painel_pnadc.nota import em_markdown
+from painel_pnadc.publicar import ErroPublicacao, construir
 from painel_pnadc.sidra.cliente import ClienteSidra, ErroSidra
 from painel_pnadc.sidra.leitor import ErroLeitura
 
 app = typer.Typer(help="Painel PNADC do CIET.", no_args_is_help=True)
 
 OpcaoDados = Annotated[Path, typer.Option("--dados", help="Pasta dos dados versionados.")]
+OpcaoDestino = Annotated[Path, typer.Option("--destino", help="Pasta do site montado.")]
 DADOS = Path("dados")
+SITE = Path("site")
+DESTINO = Path("_site")
 NOTA = Path("docs/nota_metodologica.md")
 
 
@@ -79,6 +85,37 @@ def comando_nota(
     """Gera a versão de leitura da nota metodológica."""
     gravar_texto(destino, em_markdown())
     typer.echo(f"Nota gravada em {destino}.")
+
+
+@app.command(name="construir")
+def comando_construir(dados: OpcaoDados = DADOS, destino: OpcaoDestino = DESTINO) -> None:
+    """Monta o site publicado em ``_site/``."""
+    _construir(dados, destino)
+    typer.echo(f"Site montado em {destino}.")
+
+
+@app.command()
+def servir(
+    dados: OpcaoDados = DADOS,
+    destino: OpcaoDestino = DESTINO,
+    porta: Annotated[int, typer.Option("--porta", help="Porta local.")] = 8000,
+) -> None:
+    """Monta o site e o abre em um endereço local, para conferência."""
+    _construir(dados, destino)
+    pedidos = partial(SimpleHTTPRequestHandler, directory=str(destino))
+    with ThreadingHTTPServer(("127.0.0.1", porta), pedidos) as servidor:
+        typer.echo(f"Painel em http://localhost:{porta} (Ctrl+C encerra).")
+        try:
+            servidor.serve_forever()
+        except KeyboardInterrupt:
+            typer.echo("Encerrado.")
+
+
+def _construir(dados: Path, destino: Path) -> None:
+    try:
+        construir(SITE, Pastas(dados), destino)
+    except (ErroPublicacao, ErroArquivo) as erro:
+        _falhar(str(erro))
 
 
 def _falhar(mensagem: str) -> NoReturn:

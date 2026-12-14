@@ -15,7 +15,7 @@ completa com Piauí, Nordeste e Brasil.
 |---|---|
 | 1. Base e dados (catálogo, SIDRA, validação, CLI, testes) | concluída |
 | 2. Textos da nota metodológica (`textos.py`, `nota.py`, `painel nota`) | concluída |
-| 3. Site com as três abas, `painel construir` e `painel servir`, testes no navegador | a fazer |
+| 3. Site com as três abas (`publicar.py`, `site/`, `painel construir` e `painel servir`) | concluída |
 | 4. GitHub Actions (`ci.yml`, `atualizar.yml`), README, CLAUDE.md, publicação | a fazer |
 
 ## Decisões
@@ -53,19 +53,25 @@ completa com Piauí, Nordeste e Brasil.
 - **Per capita:** o código da variável derivada nos microdados anuais (provável `VD5008`) não
   foi confirmado e ficou fora da nota.
 
-## Para a Etapa 3 (site)
+## Site (Etapa 3)
 
-- Visual da família de `../distribuicao-produtiva-pi/index.html`: cabeçalho em degradê
-  azul, Space Grotesk, Inter e JetBrains Mono. A logo já está em `site/img/` (versão branca,
-  só para fundo escuro). A paleta CIET é a desse arquivo, em `:root`.
-- ECharts e fontes servidos do próprio repositório, sem CDN.
-- Piauí `#034DA2` grosso, Nordeste `#7CC24F`, Brasil cinza-azulado; traços distintos e
-  rótulo na ponta. Ler a skill `dataviz` e validar as cores. Não há Node na máquina: rodar
-  o `validate_palette.js` no navegador.
-- Sombrear 2020T2–2022T1 no trimestral (`PANDEMIA_TRIMESTRAL`) e 2020–2022 no anual
-  (`PANDEMIA_ANUAL`, anos da 5ª visita). Nunca ligar pontos através de lacuna.
-- Ranking neutro ("1º = maior valor"), CV a partir de `catalogo.CV_ALERTA` sinalizado, período de cada
-  indicador sempre visível, download em CSV.
+- **Divisão:** `publicar.py` monta `_site/` (não versionado) com o `site/` e os dados em JSON:
+  ranking, rótulos de período, lacunas e sinais de CV saem prontos. O JavaScript só desenha,
+  em módulos puros (`painel.js` navegação, `dados.js` abas, `grafico.js`, `nota.js`,
+  `formato.js`), sem etapa de compilação.
+- **Endereços diretos:** `#trimestral/desocupacao`, `#anual/gini_domiciliar`, `#nota/pandemia`.
+- **Cores validadas** (`validate_palette.js`, com o Node que vem no Playwright): Piauí `#034DA2`
+  cheio, Nordeste `#7CC24F` tracejado, Brasil `#8493AC` fino. Separam-se também para
+  daltônicos. O verde tem contraste de 2,17 no branco: por isso traço, rótulo na ponta e a
+  série em tabela são obrigatórios, não enfeite.
+- **Eixo vertical:** parte do zero se o menor valor for até 35% do maior; senão, o subtítulo
+  avisa. Um teste confere o aviso contra o eixo desenhado.
+- **CSV para baixar:** um por indicador, com `;` e vírgula decimal, para abrir no Excel em
+  português.
+- **Sem CDN:** ECharts 6.1.0 (versão *common*) e as fontes ficam no repositório, com as
+  licenças. Uma política de segurança no `index.html` bloqueia qualquer outro endereço.
+- `painel construir` só apaga a pasta de destino se ela tiver a marca `.gerado-pelo-painel`.
+- **Testes no navegador:** localmente usam o Edge instalado; no GitHub, instalar o Chromium.
 
 ## Para a Etapa 4 (publicação)
 
@@ -76,6 +82,10 @@ completa com Piauí, Nordeste e Brasil.
   Actions* e autorizar o push.
 - Próxima divulgação trimestral: 19/02/2027. Anuais em 2026: 20/02 (trabalho) e 08/05
   (rendimento per capita e Gini).
+- No CI: `uv run playwright install --with-deps chromium`, `uv run pytest -m "not rede"`,
+  `uv run painel construir` e publicar `_site/`.
+- `tests/test_publicar.py` confere valores do Piauí de 3T2026 e 2025; com dados novos, esses
+  casos são pulados sozinhos. Trocar pelos da nova divulgação quando convier.
 
 ## Comandos
 
@@ -86,4 +96,7 @@ uv run painel atualizar      # baixa, valida e grava
 uv run painel nota           # regrava docs/nota_metodologica.md
 uv run ruff format . && uv run ruff check . && uv run mypy src
 uv run pytest -m "not rede and not e2e" --cov
+uv run pytest -m e2e --browser-channel msedge   # testes no navegador
+uv run painel construir      # monta _site/
+uv run painel servir         # monta e abre em http://localhost:8000
 ```

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>Piauí na PNAD Contínua | CIET</title>
+<meta name="description" content="Trabalho, rendimento e desigualdade no Piauí, no Nordeste e no Brasil, com dados da PNAD Contínua do IBGE.">
+<meta name="theme-color" content="#034DA2">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-dentro">
+    <div>
+      <p class="chamada">PNAD Contínua · IBGE</p>
+      <h1>Piauí em <span>trabalho e renda</span></h1>
+      <p class="sub">Trabalho, rendimento e desigualdade no Piauí, comparados com o Nordeste, o Brasil e as demais Unidades da Federação.</p>
+    </div>
+    <img class="logo" src="img/logo-ciet.png" width="735" height="203" alt="CIET">
+  </div>
+</header>
+
+<div class="barra">
+  <div class="barra-dentro" role="tablist" aria-label="Seções do painel">
+    <button class="aba" role="tab" id="aba-trimestral" aria-controls="conteudo" data-aba="trimestral">Trimestral</button>
+    <button class="aba" role="tab" id="aba-anual" aria-controls="conteudo" data-aba="anual">Anual</button>
+    <button class="aba" role="tab" id="aba-nota" aria-controls="conteudo" data-aba="nota">Nota metodológica</button>
+  </div>
+</div>
+
+<main id="conteudo" class="miolo" role="tabpanel" tabindex="-1">
+  <noscript><p class="aviso">O painel precisa de JavaScript para mostrar os dados.</p></noscript>
+</main>
+
+<footer class="rodape">
+  <p>Fonte: IBGE, Pesquisa Nacional por Amostra de Domicílios Contínua. Elaboração: CIET.</p>
+  <p id="atualizacao"></p>
+</footer>
+
+<template id="modelo-dados">
+  <section class="cabeca">
+    <div class="escolha">
+      <label for="indicador">Indicador</label>
+      <select id="indicador"></select>
+      <p class="periodo"><strong data-campo="periodo"></strong><span data-campo="precos"></span></p>
+    </div>
+    <div aria-live="polite">
+      <h2 class="so-leitor" data-campo="nome"></h2>
+      <p class="definicao"><span data-campo="definicao"></span> <a data-campo="ver-nota">Como é calculado</a></p>
+    </div>
+  </section>
+  <section class="cartoes" aria-label="Resumo do último período"></section>
+  <div class="paineis">
+    <section class="cartaz cartaz-grafico">
+      <h3>Evolução da série</h3>
+      <p class="legenda-sub" data-campo="sub-grafico"></p>
+      <ul class="legenda" aria-label="Legenda"></ul>
+      <div id="grafico" role="img"></div>
+      <div class="notas" data-campo="notas-grafico"></div>
+      <details>
+        <summary>Ver a série em tabela</summary>
+        <div class="rolagem" tabindex="0" role="region" aria-label="Série em tabela"><table class="tabela" id="tabela-serie"></table></div>
+      </details>
+    </section>
+    <section class="cartaz cartaz-ranking">
+      <div class="cartaz-topo">
+        <div>
+          <h3>Unidades da Federação</h3>
+          <p class="legenda-sub" data-campo="sub-ranking"></p>
+        </div>
+        <a class="botao" data-campo="csv" download>Baixar CSV</a>
+      </div>
+      <table class="tabela" id="tabela-ranking"></table>
+      <div class="notas" data-campo="notas-ranking"></div>
+    </section>
+  </div>
+  <p class="fonte">Fonte: <a data-campo="fonte"></a>.</p>
+</template>
+
+<script src="vendor/echarts.common.min.js" defer></script>
+<script src="js/painel.js" type="module"></script>
+</body>
+</html>

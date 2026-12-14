@@ -55,3 +55,9 @@ def rotulo_curto(periodo: str) -> str:
     """Rótulo para eixos e tabelas: ``3T2026`` ou ``2025``."""
     ano, trimestre = _partes(periodo)
     return f"{trimestre}T{ano}" if trimestre else str(ano)
+
+
+def ano_anterior(periodo: str) -> str:
+    """O mesmo período do ano anterior: ``202603`` vira ``202503``."""
+    ano, _ = _partes(periodo)
+    return f"{ano - 1}{periodo[4:]}"
