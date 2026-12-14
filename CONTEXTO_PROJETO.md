@@ -16,7 +16,7 @@ completa com Piauí, Nordeste e Brasil.
 | 1. Base e dados (catálogo, SIDRA, validação, CLI, testes) | concluída |
 | 2. Textos da nota metodológica (`textos.py`, `nota.py`, `painel nota`) | concluída |
 | 3. Site com as três abas (`publicar.py`, `site/`, `painel construir` e `painel servir`) | concluída |
-| 4. GitHub Actions (`ci.yml`, `atualizar.yml`), README, CLAUDE.md, publicação | a fazer |
+| 4. GitHub Actions, README, CLAUDE.md, publicação | escrita e testada localmente; falta enviar e conferir no GitHub |
 
 ## Decisões
 
@@ -73,19 +73,24 @@ completa com Piauí, Nordeste e Brasil.
 - `painel construir` só apaga a pasta de destino se ela tiver a marca `.gerado-pelo-painel`.
 - **Testes no navegador:** localmente usam o Edge instalado; no GitHub, instalar o Chromium.
 
-## Para a Etapa 4 (publicação)
+## Publicação (Etapa 4)
 
-- **Maior risco:** a API do IBGE pode recusar as máquinas do GitHub. Testar primeiro. Se
-  recusar, agendar `painel atualizar` no Windows, com push.
-- Deploy no mesmo workflow do commit: push do `GITHUB_TOKEN` não dispara outro workflow.
-- `gh` não está instalado. Cabe ao usuário criar o repositório, ativar Pages com *GitHub
-  Actions* e autorizar o push.
+- **Três workflows.** `ci.yml` testa e, na `main`, publica. `atualizar.yml` roda às sextas,
+  valida, testa o painel com os dados novos, grava e publica. Os dois chamam `publicar.yml`:
+  push feito pelo robô não dispara `ci.yml`.
+- **Ensaio:** alterar `atualizar.yml` dispara um download completo na máquina do GitHub, sem
+  gravar nem publicar. É o teste de que a API do IBGE aceita o GitHub, o maior risco do
+  projeto. Se ela recusar, agendar `painel atualizar` no Windows, com push.
+- **60 dias:** sem novidade, o manifesto é regravado a cada 30 dias para o GitHub não desligar
+  o agendamento.
+- Actions de terceiros fixadas pelo código do commit, com a versão no comentário.
+- **Simulação local de 14/12/2026:** download completo em 34 s, idêntico ao versionado; com um
+  trimestre e um ano fictícios a mais, os testes passam (os dez valores conferidos são pulados).
+- `gh` não está instalado: acompanhar as execuções pela página ou pela API pública.
 - Próxima divulgação trimestral: 19/02/2027. Anuais em 2026: 20/02 (trabalho) e 08/05
   (rendimento per capita e Gini).
-- No CI: `uv run playwright install --with-deps chromium`, `uv run pytest -m "not rede"`,
-  `uv run painel construir` e publicar `_site/`.
-- `tests/test_publicar.py` confere valores do Piauí de 3T2026 e 2025; com dados novos, esses
-  casos são pulados sozinhos. Trocar pelos da nova divulgação quando convier.
+- `tests/test_publicar.py` confere valores do Piauí de 3T2026 e 2025. Trocar pelos da nova
+  divulgação quando convier.
 
 ## Comandos
 
