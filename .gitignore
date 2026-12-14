@@ -1,0 +1,31 @@
+# Ambiente e caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+test-results/
+
+# Site montado: é gerado por `painel construir`
+_site/
+
+# Microdados nunca vão para o GitHub
+data/raw/
+*.rds
+*.RData
+*.parquet
+*.feather
+*.dta
+*.sav
+*.zip
+*.rar
+PNADC_*.txt
+
+# Segredos e arquivos locais
+.env
+.secrets/
+.claude/settings.local.json
+~$*
